@@ -1,595 +1,71 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>B-Tech Digital Solutions  </title>
-
-
-<style>
-/* --- RESET & COLOR VARIABLES FROM FLYER --- */
-•	{
-margin: 0;
-padding: 0;
-box-sizing: border-box;
-}
-
-:root {
---flyer-red: #e60000; /* Vibrant Red from flyer /
---flyer-navy: #000c40; / Dark Navy Blue from flyer text /
---flyer-bg: #f8fa8a; / Soft Off-White / Pale Grey 
-
-Background /
---white: #ffffff;
---font-main: 'Poppins', sans-serif;
---font-script: 'Caveat', cursive; / Script style for "your" and "with us" */
-}
-
-body {
-font-family: var(--font-main);
-background-color: var(--flyer-bg);
-color: var(--flyer-navy);
-overflow-x: hidden;
-}
-
-a {
-text-decoration: none;
-color: inherit;
-transition: all 0.3s ease;
-}
-
-/* --- TOP BAR (CONTACT DETAILS FROM FLYER FOOTER) --- */
-.top-bar {
-display: flex;
-justify-content: space-between;
-align-items: center;
-padding: 0.6rem 8%;
-background-color: var(--flyer-bg);
-font-size: 0.85rem;
-}
-
-.top-bar-left {
-display: flex;
-align-items: center;
-gap: 1.5rem;
-}
-
-.badge-red {
-background-color: var(--flyer-red);
-color: var(--white);
-
-padding: 0.4rem 1.2rem;
-font-size: 0.85rem;
-font-weight: 800;
-letter-spacing: 0.5px;
-clip-path: polygon(0 0, 100% 0, 95% 100%, 0% 100%);
-}
-
-.social-links {
-display: flex;
-gap: 1rem;
-}
-
-.social-links a {
-color: var(--flyer-navy);
-font-size: 1rem;
-}
-
-.social-links a:hover {
-color: var(--flyer-red);
-
-}
-
-.top-bar-right {
-display: flex;
-gap: 1.8rem;
-align-items: center;
-}
-
-.info-badge {
-display: flex;
-align-items: center;
-gap: 0.6rem;
-background-color: var(--flyer-navy);
-color: var(--white);
-padding: 0.4rem 1rem;
-border-radius: 20px;
-font-size: 0.8rem;
-font-weight: 600;
-}
-
-.info-badge i {
-color: var(--white);
-font-size: 1rem;
-}
-
-/* --- NAVIGATION BAR --- */
-.nav-container {
-max-width: 84%;
-margin: 0 auto;
-background-color: var(--white);
-box-shadow: 0 10px 25px rgba(0, 12, 64, 0.08);
-border-radius: 6px;
-display: flex;
-justify-content: space-between;
-align-items: center;
-padding: 0 1.5rem;
-position: relative;
-z-index: 10;
-}
-
-.logo {
-display: flex;
-align-items: center;
-gap: 0.6rem;
-font-size: 1.3rem;
-font-weight: 900;
-color: var(--flyer-red);
-padding: 1.2rem 0;
-letter-spacing: -0.5px;
-}
-
-.logo span {
-color: var(--flyer-navy);
-}
-
-.logo-badge {
-background: var(--flyer-navy);
-color: var(--white);
-padding: 0.2rem 0.5rem;
-border-radius: 4px;
-
-font-size: 1rem;
-}
-
-.nav-links {
-display: flex;
-list-style: none;
-align-items: center;
-gap: 1.8rem;
-}
-
-.nav-links a {
-font-size: 0.9rem;
-font-weight: 700;
-color: var(--flyer-navy);
-}
-
-.nav-links a:hover {
-color: var(--flyer-red);
-}
-
-.nav-right {
-display: flex;
-align-items: center;
-gap: 1.2rem;
-}
-
-.btn-contact {
-background-color: var(--flyer-red);
-color: var(--white);
-padding: 0.7rem 1.4rem;
-font-weight: 700;
-font-size: 0.85rem;
-border: none;
-border-radius: 4px;
-cursor: pointer;
-box-shadow: 0 4px 12px rgba(230, 0, 0, 0.3);
-}
-
-.btn-contact:hover {
-background-color: #cc0000;
-
-}
-
-/* Mobile Menu Toggle */
-.menu-toggle {
-display: none;
-font-size: 1.5rem;
-cursor: pointer;
-color: var(--flyer-navy);
-}
-
-/* --- HERO SECTION MATCHING FLYER HEADLINE & CEO --- */
-.hero {
-position: relative;
-padding: 3rem 8% 6rem 8%;
-display: flex;
-justify-content: space-between;
-align-items: center;
-background: linear-gradient(135deg, #ffffff 0%, #f1f4f9 100%);
-
-overflow: hidden;
-}
-
-.hero-content {
-max-width: 580px;
-z-index: 2;
-}
-
-.hero-brand-tag {
-color: var(--flyer-red);
-font-weight: 900;
-font-size: 1.1rem;
-letter-spacing: 1.5px;
-margin-bottom: 0.5rem;
-text-transform: uppercase;
-}
-
-/* Matching the "Grow your Business Brand with us" styling */
-.hero-title {
-
-font-size: 3.5rem;
-font-weight: 900;
-line-height: 1.1;
-color: var(--flyer-navy);
-margin-bottom: 1.5rem;
-}
-
-.script-text {
-font-family: var(--font-script);
-color: var(--flyer-red);
-font-size: 4rem;
-font-weight: 700;
-display: inline-block;
-margin: 0 0.3rem;
-transform: translateY(4px);
-}
-
-.hero-description {
-color: #444;
-font-size: 1rem;
-
-line-height: 1.6;
-margin-bottom: 2rem;
-font-weight: 500;
-}
-
-.btn-whatsapp {
-display: inline-flex;
-align-items: center;
-gap: 0.6rem;
-background-color: var(--flyer-navy);
-color: var(--white);
-padding: 0.9rem 1.8rem;
-font-weight: 700;
-font-size: 0.95rem;
-border-radius: 4px;
-box-shadow: 0 5px 15px rgba(0, 12, 64, 0.3);
-}
-
-.btn-whatsapp i {
-color: #25d366; /* WhatsApp Green Icon */
-
-font-size: 1.3rem;
-}
-
-.btn-whatsapp:hover {
-background-color: var(--flyer-red);
-}
-
-/* CEO Image Section with Flyer's Red Arch backdrop */
-.hero-image-container {
-position: relative;
-flex: 1;
-display: flex;
-flex-direction: column;
-align-items: center;
-justify-content: flex-end;
-}
-
-.arch-background {
-position: relative;
-
-background-color: var(--flyer-red);
-border-radius: 200px 200px 0 0; /* Arched shape from flyer */
-padding: 20px 20px 0 20px;
-max-width: 360px;
-width: 100%;
-display: flex;
-justify-content: center;
-}
-
-.arch-background img {
-width: 100%;
-height: auto;
-object-fit: cover;
-display: block;
-}
-
-/* CEO Name Badge from flyer */
-.ceo-badge {
-width: 100%;
-
-max-width: 360px;
-background-color: var(--flyer-navy);
-color: var(--white);
-text-align: center;
-padding: 0.6rem 0;
-font-size: 0.9rem;
-font-weight: 800;
-letter-spacing: 1px;
-text-transform: uppercase;
-margin-top: -2px;
-box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-}
-
-/* --- SERVICES SECTION MATCHING THE RED CONTAINER ON FLYER --- */
-.features-container {
-max-width: 84%;
-margin: -2.5rem auto 4rem auto;
-position: relative;
-z-index: 5;
-
-display: grid;
-grid-template-columns: repeat(3, 1fr);
-gap: 1.5rem;
-}
-
-.feature-card {
-background-color: var(--white);
-padding: 2rem;
-box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
-border-left: 5px solid var(--flyer-navy);
-border-radius: 6px;
-transition: transform 0.3s, border-color 0.3s;
-display: flex;
-gap: 1.2rem;
-}
-
-.feature-card:hover {
-transform: translateY(-5px);
-border-left-color: var(--flyer-red);
-}
-
-
-/* Main featured card styled like the Red Box on the flyer */
-.feature-card.main-box {
-background-color: var(--flyer-red);
-color: var(--white);
-border-left: none;
-border-radius: 12px;
-}
-
-.feature-card.main-box .feature-text h3 {
-color: var(--white);
-}
-
-.feature-card.main-box .feature-text ul {
-list-style: none;
-margin-top: 0.5rem;
-}
-
-.feature-card.main-box .feature-text li {
-
-font-size: 0.9rem;
-font-weight: 700;
-margin-bottom: 0.4rem;
-display: flex;
-align-items: center;
-gap: 0.5rem;
-}
-
-.feature-card.main-box .feature-text li i {
-color: var(--white);
-background: #00c853; /* Green checkmark from flyer */
-border-radius: 50%;
-padding: 2px;
-font-size: 0.7rem;
-}
-
-.feature-icon {
-font-size: 2.2rem;
-color: var(--flyer-red);
-
-flex-shrink: 0;
-}
-
-.feature-text h3 {
-font-size: 1.15rem;
-font-weight: 800;
-color: var(--flyer-navy);
-margin-bottom: 0.5rem;
-}
-
-.feature-text p {
-font-size: 0.85rem;
-color: #555;
-line-height: 1.5;
-}
-
-/* --- RESPONSIVE MEDIA QUERIES --- */
-@media (max-width: 1024px) {
-.top-bar {
-display: none;
-
-}
-
-.nav-container {
-max-width: 92%;
-}
-
-.hero {
-flex-direction: column;
-padding-top: 2rem;
-text-align: center;
-}
-
-.hero-content {
-max-width: 100%;
-margin-bottom: 3rem;
-}
-
-.hero-title {
-font-size: 2.5rem;
-}
-
-
-.script-text {
-font-size: 3rem;
-}
-
-.features-container {
-max-width: 92%;
-grid-template-columns: 1fr;
-margin-top: 2rem;
-}
-}
-
-@media (max-width: 768px) {
-.nav-links, .nav-right {
-display: none;
-}
-
-.menu-toggle {
-display: block;
-}
-
-
-.nav-links.show {
-display: flex;
-flex-direction: column;
-position: absolute;
-top: 100%;
-left: 0;
-width: 100%;
-background: var(--white);
-padding: 1.5rem;
-box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
-}
-}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a35">
+  <meta name="description" content="B-TECH DIGITAL SOLUTIONS provides website design, software development, graphic branding, print media and IT support in Sierra Leone.">
+  <title>B-TECH DIGITAL SOLUTIONS | Digital, Design & IT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--navy:#101a35;--navy-light:#1b2a50;--red:#df302d;--red-dark:#bf2525;--gold:#e5b95c;--paper:#f7f8fb;--white:#fff;--ink:#17213a;--muted:#667085;--line:#e4e7ee;--max:1160px;--radius:18px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;color:var(--ink);background:var(--white);font-family:"DM Sans",Arial,sans-serif;line-height:1.65}img{display:block;max-width:100%}a{color:inherit;text-decoration:none}button{font:inherit}svg{display:block}.container{width:min(var(--max),calc(100% - 44px));margin-inline:auto}.skip-link{position:absolute;left:12px;top:-60px;z-index:100;padding:10px 14px;background:white;color:var(--navy);border-radius:8px}.skip-link:focus{top:12px}:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+    .topbar{background:var(--navy);color:#e8ebf3;font-size:.78rem}.topbar-inner{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:40px}.topbar p{margin:0}.topbar-links{display:flex;gap:20px}.topbar a:hover{color:var(--gold)}
+    .site-header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.96);border-bottom:1px solid rgba(16,26,53,.08);backdrop-filter:blur(14px)}.nav{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:12px;min-width:220px}.brand img{width:53px;height:53px;object-fit:contain;border-radius:10px}.brand-copy strong{display:block;color:var(--navy);font:800 .95rem Manrope,sans-serif;letter-spacing:.015em}.brand-copy span{display:block;color:var(--muted);font-size:.68rem;letter-spacing:.13em;text-transform:uppercase}.nav-links{display:flex;align-items:center;gap:27px;margin:0;padding:0;list-style:none}.nav-links a{font-size:.83rem;font-weight:700;color:#35415b}.nav-links a:hover{color:var(--red)}.nav-actions{display:flex;align-items:center;gap:12px}.button{min-height:48px;padding:0 19px;border:1px solid transparent;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;gap:9px;font-size:.84rem;font-weight:700;transition:transform .2s,background .2s,box-shadow .2s}.button:hover{transform:translateY(-2px);box-shadow:0 9px 22px rgba(16,26,53,.13)}.button-red{background:var(--red);color:white}.button-red:hover{background:var(--red-dark)}.button-outline{border-color:rgba(255,255,255,.35);color:white;background:transparent}.button-dark{background:var(--navy);color:white}.menu-toggle{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--navy);cursor:pointer}
+    .hero{position:relative;overflow:hidden;background:linear-gradient(115deg,#101a35 0%,#152344 62%,#263659 100%);color:white}.hero:after{content:"";position:absolute;right:-140px;top:-260px;width:620px;height:620px;border:1px solid rgba(255,255,255,.08);border-radius:50%;box-shadow:0 0 0 55px rgba(255,255,255,.025),0 0 0 110px rgba(255,255,255,.02);pointer-events:none}.hero-grid{position:relative;z-index:1;min-height:610px;display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:64px;padding-block:62px}.eyebrow{display:flex;align-items:center;gap:10px;color:var(--gold);font-size:.72rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}.eyebrow:before{content:"";width:28px;height:2px;background:var(--gold)}.hero h1{max-width:690px;margin:20px 0;font:800 clamp(3.2rem,6.4vw,5.7rem)/.99 Manrope,sans-serif;letter-spacing:-.065em}.hero h1 span{color:#ff7770}.hero h1 em{font-family:Georgia,serif;font-weight:500;color:var(--gold);letter-spacing:-.06em}.hero-copy>p{max-width:590px;margin:0;color:#d4d9e5;font-size:1.04rem}.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}.hero-note{display:flex;align-items:center;gap:9px;margin-top:25px;color:#c1cada;font-size:.78rem}.hero-note svg{color:var(--gold);flex:none}.portrait-wrap{position:relative;justify-self:center;width:min(100%,430px);padding:12px;border:1px solid rgba(255,255,255,.18);border-radius:220px 220px 24px 24px;background:rgba(255,255,255,.06)}.portrait-wrap:before{content:"";position:absolute;z-index:-1;inset:30px -20px -18px 28px;border-radius:220px 220px 24px 24px;background:var(--red)}.portrait-wrap img{width:100%;height:440px;object-fit:cover;object-position:center 25%;border-radius:210px 210px 16px 16px}.portrait-label{position:absolute;right:-18px;bottom:25px;padding:13px 18px;border-radius:10px;background:white;color:var(--navy);box-shadow:0 14px 35px #0a10254d}.portrait-label strong{display:block;font:800 .88rem Manrope,sans-serif}.portrait-label span{font-size:.72rem;color:var(--muted)}
+    .trust-row{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,1fr);margin-top:-1px;background:var(--red);color:white}.trust-item{display:flex;align-items:center;justify-content:center;gap:12px;min-height:94px;padding:16px;border-right:1px solid #ffffff3d}.trust-item:last-child{border:0}.trust-item svg{width:24px;height:24px;flex:none}.trust-item strong{display:block;font:700 .88rem Manrope,sans-serif}.trust-item span{display:block;color:#ffe4e2;font-size:.73rem}
+    .section{padding:90px 0}.section-soft{background:var(--paper)}.section-head{max-width:700px;margin:0 auto 42px;text-align:center}.section-kicker{color:var(--red);font-size:.72rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}.section-head h2,.split-copy h2{margin:10px 0 13px;color:var(--navy);font:800 clamp(2rem,4vw,3.35rem)/1.08 Manrope,sans-serif;letter-spacing:-.05em}.section-head p{margin:0;color:var(--muted);font-size:.97rem}
+    .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.service-card{position:relative;min-height:232px;padding:27px;border:1px solid var(--line);border-radius:var(--radius);background:white;transition:transform .22s,box-shadow .22s,border-color .22s}.service-card:hover{transform:translateY(-5px);border-color:#f0b5b2;box-shadow:0 18px 40px rgba(16,26,53,.08)}.service-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:13px;background:#fff0ef;color:var(--red)}.service-icon svg{width:24px;height:24px}.service-card h3{margin:19px 0 7px;color:var(--navy);font:800 1.05rem Manrope,sans-serif}.service-card p{margin:0;color:var(--muted);font-size:.86rem}.service-link{display:inline-flex;align-items:center;gap:7px;margin-top:17px;color:var(--red);font-size:.8rem;font-weight:800}
+    .split-grid{display:grid;grid-template-columns:.94fr 1.06fr;align-items:center;gap:70px}.split-image{position:relative}.split-image img{width:100%;height:480px;object-fit:cover;object-position:center;border-radius:var(--radius)}.image-note{position:absolute;left:-18px;bottom:22px;max-width:250px;padding:17px 19px;border-radius:12px;background:var(--navy);color:white;box-shadow:0 12px 30px #101a3533}.image-note strong{display:block;font:800 .88rem Manrope,sans-serif}.image-note span{display:block;color:#d3d9e5;font-size:.76rem}.split-copy>p{color:var(--muted)}.value-list{display:grid;gap:14px;margin:25px 0 30px}.value-item{display:flex;align-items:flex-start;gap:12px}.value-item svg{width:22px;height:22px;flex:none;margin-top:2px;color:var(--red)}.value-item strong{display:block;color:var(--navy);font-size:.88rem}.value-item span{display:block;color:var(--muted);font-size:.82rem}
+    .process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;counter-reset:process}.process-card{padding:24px 20px;border:1px solid var(--line);border-radius:15px;background:white}.process-number{display:grid;place-items:center;width:39px;height:39px;border-radius:50%;background:var(--navy);color:var(--gold);font:800 .78rem Manrope,sans-serif}.process-card h3{margin:17px 0 7px;color:var(--navy);font:800 .95rem Manrope,sans-serif}.process-card p{margin:0;color:var(--muted);font-size:.81rem}
+    .cta{padding:68px 0;background:var(--navy);color:white}.cta-inner{display:flex;align-items:center;justify-content:space-between;gap:32px}.cta h2{max-width:670px;margin:9px 0 10px;font:800 clamp(2rem,4vw,3.4rem)/1.08 Manrope,sans-serif;letter-spacing:-.045em}.cta p{margin:0;color:#c9d1df}.cta-actions{display:flex;flex-wrap:wrap;gap:11px;flex:none}.contact-inline{display:flex;flex-wrap:wrap;gap:18px;margin-top:20px;color:#d4d9e5;font-size:.8rem}.contact-inline a{display:inline-flex;align-items:center;gap:8px}.contact-inline a:hover{color:var(--gold)}.contact-inline svg{width:17px;height:17px}
+    footer{background:#0b1227;color:#b8c0d0;padding:23px 0;font-size:.78rem}.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:18px}.footer-inner p{margin:0}.footer-inner strong{color:white}.back-top{color:var(--gold)}
+    @media(max-width:980px){.nav-links{gap:16px}.nav-actions>.button{display:none}.hero-grid{gap:35px}.portrait-wrap img{height:390px}.split-grid{gap:42px}.process-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:760px){.container{width:calc(100% - 34px)}.topbar-inner{justify-content:center}.topbar-links{display:none}.nav{min-height:72px}.brand{min-width:0}.brand img{width:46px;height:46px}.menu-toggle{display:grid;place-items:center;margin-left:auto}.nav-links{display:none;position:absolute;top:calc(100% - 1px);left:0;right:0;padding:12px 18px 18px;flex-direction:column;align-items:stretch;gap:0;background:white;border-bottom:1px solid var(--line);box-shadow:0 15px 25px #101a3514}.nav-links.is-open{display:flex}.nav-links a{display:block;padding:12px 8px;border-bottom:1px solid var(--line)}.nav-links li:last-child a{border:0}.nav-actions{display:none}.hero-grid{grid-template-columns:1fr;text-align:center;padding:56px 0 55px}.hero-copy{display:flex;flex-direction:column;align-items:center}.hero h1{font-size:clamp(3rem,12vw,4.7rem)}.hero-actions{justify-content:center}.hero-note{justify-content:center}.portrait-wrap{width:min(86%,390px);margin-top:8px}.portrait-wrap img{height:min(105vw,390px)}.portrait-label{right:-10px}.trust-row{grid-template-columns:1fr}.trust-item{justify-content:flex-start;padding-inline:30px;min-height:76px;border-right:0;border-bottom:1px solid #ffffff3d}.section{padding:68px 0}.services-grid{grid-template-columns:repeat(2,1fr)}.split-grid{grid-template-columns:1fr;gap:37px}.split-image{max-width:540px;width:100%;margin:auto}.split-image img{height:390px}.image-note{left:10px}.cta-inner{align-items:flex-start;flex-direction:column}.cta-actions{width:100%}.cta-actions .button{flex:1}.footer-inner{flex-direction:column;text-align:center}}
+    @media(max-width:500px){.container{width:calc(100% - 28px)}.brand-copy strong{font-size:.81rem}.brand-copy span{font-size:.59rem}.hero-grid{padding-top:45px}.hero h1{font-size:3rem}.hero-copy>p{font-size:.94rem}.hero-actions{width:100%;display:grid}.hero-actions .button{width:100%}.portrait-wrap img{height:330px}.services-grid,.process-grid{grid-template-columns:1fr}.service-card{min-height:0}.section-head{margin-bottom:30px}.split-image img{height:320px}.cta-actions{display:grid}.contact-inline{flex-direction:column;gap:10px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+  </style>
 </head>
 <body>
-
-<!-- TOP BAR (REAL PHONE, FB, & EMAIL FROM FLYER) -->
-<div class="top-bar">
-
-<div class="top-bar-left">
-<div class="social-links">
-<a href="#"><i class="fab fa-facebook-f"></i></a>
-<a href="#"><i class="fab fa-whatsapp"></i></a>
-<a href="#"><i class="fas fa-envelope"></i></a>
-</div>
-</div>
-<div class="top-bar-right">
-
-
-
-</div>
-</div>
-
-<!-- MAIN NAVIGATION -->
-<header>
-<nav class="nav-container">
-<a href="#" class="logo">
-<div class="logo-badge"><i class="fas fa-laptop-code"><img src="LOGO.png" width="60"></i></div>
-B-TECH <span>DIGITAL SOLUTIONS</span>
-</a>
-
-<ul class="nav-links" id="navLinks">
-<li><a href="INDEX.html">Home</a></li>
-<li><a href="our services.html">Our Services</a></li>
-<li><a href="graphics and branding.html">Graphics & Branding</a></li>
-<li><a href="IT SERVICES.html">IT Support</a></li>
- 
-</ul>
-
-<div class="nav-right">
-<a href="mailto:sallieukamara2003@gmail.com" class="btn-contact">Send us a mail</a>
-</div>
-
-<div class="menu-toggle" id="menuToggle">
-<i class="fas fa-bars"></i>
-</div>
-</nav>
-</header>
-
-<!-- HERO SECTION (REAL HEADLINE & CEO SALIEU KAMARA) -->
-<section class="hero">
-<div class="hero-content">
-<p class="hero-brand-tag">B-Tech Digital Solutions</p>
-
-<!-- Headline matching exact flyer styling -->
-<h1 class="hero-title">
-
-Grow <span class="script-text">your</span><br>
-Business<br>
-Brand <span class="script-text">with us</span>
-</h1>
-
-<p class="hero-description">
-We offer professional website designs, software development, graphic branding, print media, and general IT support services to elevate your brand.
-</p>
-
-<a href="https://wa.me/23288877469" target="_blank" class="btn-whatsapp">
-<i class="fab fa-whatsapp"></i> Chat on WhatsApp
-</a>
-
-</div>
-
-
-<!-- CEO Image Container with Red Arch backdrop -->
-
-<div class="hero-image-container">
-<div class="arch-background">
-<!-- Portrait Placeholder for CEO -->
-<img src="MAIN IMAGE.jpg" alt="Sallieu Kamara - CEO & Founder">
-</div>
- 
-</div>
-
-</section>
-
-<!-- FEATURE CARDS (EXACT SERVICES FROM FLYER) -->
-<section class="features-container">
-
-<!-- Highlight Box (Red Box from Flyer) -->
-<div class="feature-card main-box">
-
-<div class="feature-text">
-<h3>Our Featured Services</h3>
-<ul>
-<li><i class="fas fa-check"></i> Website Design & Development</li>
-<li><i class="fas fa-check"></i> Brochure Design</li>
-<li><i class="fas fa-check"></i> Business Card Design</li>
-<li><i class="fas fa-check"></i> Flyer & Logo Design</li>
-</ul>
-</div>
-</div>
-
-<!-- Additional Service 1 -->
-<div class="feature-card">
-<div class="feature-icon"><i class="fas fa-palette"></i></div>
-<div class="feature-text">
-
-<h3>Graphics & Branding</h3>
-<p>Custom logos, print-ready media, and full corporate brand identities tailored to your market.</p>
-</div>
-</div>
-
-<!-- Additional Service 2 -->
-<div class="feature-card">
-<div class="feature-icon"><i class="fas fa-headset"></i></div>
-<div class="feature-text">
-<h3>General IT Support</h3>
-<p>Reliable hardware, software optimization, network troubleshooting, and technical assistance.</p>
-</div>
-</div>
-
-</section>
-
-
-<!-- JavaScript for Mobile Navigation Toggle -->
-<script>
-const menuToggle = document.getElementById('menuToggle');
-const navLinks = document.getElementById('navLinks');
-
-menuToggle.addEventListener('click', () => {
-navLinks.classList.toggle('show');
-});
-</script>
-<Center>&copy;B-TECH DIGITAL SOLUTIONS </Center>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="topbar"><div class="container topbar-inner"><p>Thoughtful digital solutions for growing businesses.</p><div class="topbar-links"><a href="mailto:sallieukamara2003@gmail.com">sallieukamara2003@gmail.com</a><a href="https://wa.me/23288877469" target="_blank" rel="noopener noreferrer">WhatsApp: +232 88 877469</a></div></div></div>
+  <header class="site-header">
+    <nav class="container nav" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="B-TECH DIGITAL SOLUTIONS home"><img src="LOGO.png" alt="B-TECH Digital Solutions logo"><span class="brand-copy"><strong>B-TECH DIGITAL SOLUTIONS</strong><span>Digital • Design • IT</span></span></a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="navLinks"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <ul class="nav-links" id="navLinks"><li><a href="#home">Home</a></li><li><a href="#services">Services</a></li><li><a href="#about">About</a></li><li><a href="#process">Our process</a></li><li><a href="#contact">Contact</a></li></ul>
+      <div class="nav-actions"><a class="button button-red" href="mailto:sallieukamara2003@gmail.com">Let’s talk <span aria-hidden="true">↗</span></a></div>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero" id="home"><div class="container hero-grid">
+      <div class="hero-copy"><div class="eyebrow">B-TECH DIGITAL SOLUTIONS · SIERRA LEONE</div><h1>Grow <em>your</em><br>business<br>brand <span>with us.</span></h1><p>We bring your ideas to life with professional websites, thoughtful design, print solutions and dependable IT support—made to help your business move forward.</p><div class="hero-actions"><a class="button button-red" href="https://wa.me/23288877469" target="_blank" rel="noopener noreferrer">Start a WhatsApp chat <span aria-hidden="true">↗</span></a><a class="button button-outline" href="#services">Explore our services</a></div><div class="hero-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg>Practical expertise. Clear communication. Solutions built around you.</div></div>
+      <div class="portrait-wrap"><img src="MAIN IMAGE.jpg" alt="Sallieu Kamara, CEO and founder of B-TECH DIGITAL SOLUTIONS" fetchpriority="high"><div class="portrait-label"><strong>Sallieu Kamara</strong><span>CEO &amp; Founder</span></div></div>
+    </div></section>
+    <div class="container trust-row" aria-label="Our focus"><div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg><div><strong>Digital experiences</strong><span>Websites and software</span></div></div><div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3 2.8 8v8L12 21l9.2-5V8L12 3Z"/><path d="m8 12 2.5 2.5L16 9"/></svg><div><strong>Creative identity</strong><span>Branding and print design</span></div></div><div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 13a8 8 0 0 1 16 0v5a2 2 0 0 1-2 2h-2v-7h4M4 13v5a2 2 0 0 0 2 2h2v-7H4Z"/></svg><div><strong>Reliable IT support</strong><span>Help when you need it</span></div></div></div>
+    <section class="section" id="services"><div class="container"><div class="section-head"><div class="section-kicker">What we do</div><h2>One team for your digital needs.</h2><p>From the first idea to the finishing details, we provide useful services that help your business look professional and work smarter.</p></div><div class="services-grid">
+      <article class="service-card"><div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg></div><h3>Website Design &amp; Development</h3><p>Responsive, easy-to-use websites that tell your story and make it simple for customers to reach you.</p><a class="service-link" href="https://wa.me/23288877469" target="_blank" rel="noopener noreferrer">Discuss a website <span aria-hidden="true">→</span></a></article>
+      <article class="service-card"><div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg></div><h3>Graphics &amp; Branding</h3><p>Distinctive logos and brand identities, plus polished brochures, business cards and flyers.</p><a class="service-link" href="https://wa.me/23288877469" target="_blank" rel="noopener noreferrer">Plan a design <span aria-hidden="true">→</span></a></article>
+      <article class="service-card"><div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16v13H4zM8 7V4h8v3M8 12h8m-8 4h5"/></svg></div><h3>Print Media</h3><p>Print-ready materials with careful layouts, clear messaging and files prepared for production.</p><a class="service-link" href="https://wa.me/23288877469" target="_blank" rel="noopener noreferrer">Prepare print work <span aria-hidden="true">→</span></a></article>
+      <article class="service-card"><div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 3h7v7M10 14 21 3M19 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6"/></svg></div><h3>Software Development</h3><p>Practical software solutions shaped around your workflow, goals and day-to-day business needs.</p><a class="service-link" href="https://wa.me/23288877469" target="_blank" rel="noopener noreferrer">Talk through an idea <span aria-hidden="true">→</span></a></article>
+      <article class="service-card"><div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 13a8 8 0 0 1 16 0v5a2 2 0 0 1-2 2h-2v-7h4M4 13v5a2 2 0 0 0 2 2h2v-7H4Z"/></svg></div><h3>General IT Support</h3><p>Friendly assistance with computer hardware, software, device setup and everyday technical issues.</p><a class="service-link" href="https://wa.me/23288877469" target="_blank" rel="noopener noreferrer">Get support <span aria-hidden="true">→</span></a></article>
+      <article class="service-card"><div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 5h16v14H4zM8 9h8m-8 4h5"/><path d="m15 17 2 2 4-4"/></svg></div><h3>Digital Guidance</h3><p>Clear recommendations to help you choose useful tools and take confident next steps online.</p><a class="service-link" href="https://wa.me/23288877469" target="_blank" rel="noopener noreferrer">Ask us a question <span aria-hidden="true">→</span></a></article>
+    </div></div></section>
+    <section class="section section-soft" id="about"><div class="container split-grid"><div class="split-image"><img src="PROF.jpg" alt="B-TECH DIGITAL SOLUTIONS professional work" loading="lazy"><div class="image-note"><strong>Ideas made practical.</strong><span>Personal service from concept to delivery.</span></div></div><div class="split-copy"><div class="section-kicker">About B-TECH</div><h2>Technology should make business easier.</h2><p>B-TECH DIGITAL SOLUTIONS helps individuals and businesses make a confident impression and get more from technology. Led by CEO and founder Sallieu Kamara, our work combines practical digital skills with clear, personal service.</p><div class="value-list"><div class="value-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg><div><strong>Designed around your goals</strong><span>We listen first and shape the work to fit your needs.</span></div></div><div class="value-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg><div><strong>Clear, dependable communication</strong><span>Know what we are doing and what comes next.</span></div></div><div class="value-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg><div><strong>Useful results, without the fuss</strong><span>Thoughtful solutions that are straightforward to use.</span></div></div></div><a class="button button-dark" href="https://wa.me/23288877469" target="_blank" rel="noopener noreferrer">Meet your digital partner <span aria-hidden="true">↗</span></a></div></div></section>
+    <section class="section" id="process"><div class="container"><div class="section-head"><div class="section-kicker">A simple process</div><h2>Good work starts with a good conversation.</h2><p>We keep the process clear, collaborative and focused on what you actually need.</p></div><div class="process-grid"><article class="process-card"><span class="process-number">01</span><h3>Tell us your goal</h3><p>Share your idea, challenge or business need with us.</p></article><article class="process-card"><span class="process-number">02</span><h3>Plan the right solution</h3><p>We clarify the scope and agree on a practical direction.</p></article><article class="process-card"><span class="process-number">03</span><h3>Create and refine</h3><p>We build the work and keep you involved along the way.</p></article><article class="process-card"><span class="process-number">04</span><h3>Deliver with care</h3><p>We share the finished work and help with the next steps.</p></article></div></div></section>
+    <section class="cta" id="contact"><div class="container cta-inner"><div><div class="eyebrow">Let’s build something useful</div><h2>Ready to grow your business brand?</h2><p>Tell us what you have in mind. We’ll help you find a practical way forward.</p><div class="contact-inline"><a href="mailto:sallieukamara2003@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>sallieukamara2003@gmail.com</a><a href="https://wa.me/23288877469" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 11.5a8.4 8.4 0 0 1-12.4 7.4L4 20l1.1-3.5A8.4 8.4 0 1 1 20 11.5Z"/><path d="M9 8.5c.4 2.5 2 4.1 4.5 4.5"/></svg>+232 88 877469</a></div></div><div class="cta-actions"><a class="button button-red" href="https://wa.me/23288877469" target="_blank" rel="noopener noreferrer">Chat on WhatsApp <span aria-hidden="true">↗</span></a><a class="button button-outline" href="mailto:sallieukamara2003@gmail.com">Send an email</a></div></div></section>
+  </main>
+  <footer><div class="container footer-inner"><p>© <span id="year">2026</span> <strong>B-TECH DIGITAL SOLUTIONS</strong>. All rights reserved.</p><a class="back-top" href="#home">Back to top ↑</a></div></footer>
+  <script>
+    const menuToggle=document.getElementById('menuToggle');
+    const navLinks=document.getElementById('navLinks');
+    function closeMenu(){navLinks.classList.remove('is-open');menuToggle.setAttribute('aria-expanded','false');menuToggle.setAttribute('aria-label','Open navigation')}
+    menuToggle.addEventListener('click',()=>{const isOpen=menuToggle.getAttribute('aria-expanded')==='true';menuToggle.setAttribute('aria-expanded',String(!isOpen));menuToggle.setAttribute('aria-label',isOpen?'Open navigation':'Close navigation');navLinks.classList.toggle('is-open',!isOpen)});
+    navLinks.querySelectorAll('a').forEach(link=>link.addEventListener('click',closeMenu));
+    document.addEventListener('keydown',event=>{if(event.key==='Escape')closeMenu()});
+    document.getElementById('year').textContent=new Date().getFullYear();
+  </script>
 </body>
 </html>
